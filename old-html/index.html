@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cake House Motera by Pratiksha — Bakery & Cake Shop, Ahmedabad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --cream: #FBF1E1;
+            --cream-deep: #F4E4CB;
+            --maroon: #7E1F2B;
+            --maroon-deep: #5C1420;
+            --blush: #F1C7C4;
+            --gold: #C79A4B;
+            --ink: #2B1810;
+            --ink-soft: #5B463C;
+            --line: rgba(43, 24, 16, 0.12);
+            --radius: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--cream);
+            background-image:
+                radial-gradient(ellipse 80% 60% at 10% 0%, rgba(241,199,196,0.55) 0%, transparent 60%),
+                radial-gradient(ellipse 70% 55% at 90% 15%, rgba(199,154,75,0.28) 0%, transparent 55%),
+                radial-gradient(ellipse 65% 50% at 80% 80%, rgba(244,228,203,0.6) 0%, transparent 55%),
+                radial-gradient(ellipse 60% 45% at 5% 90%, rgba(126,31,43,0.07) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 40% at 50% 50%, rgba(199,154,75,0.08) 0%, transparent 60%);
+            color: var(--ink);
+            font-family: 'Outfit', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Decorative floating blobs */
+        .bg-blobs {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        .bg-blobs span {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(50px);
+            opacity: 0.75;
+            animation: floatBlob 20s infinite ease-in-out;
+        }
+
+        .bg-noise {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.25;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .bg-blobs .b1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, #F1C7C4 0%, rgba(241,199,196,0.4) 50%, transparent 70%);
+            top: -150px;
+            left: -120px;
+        }
+
+        .bg-blobs .b2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(199,154,75,0.5) 0%, rgba(199,154,75,0.2) 50%, transparent 70%);
+            top: 25%;
+            right: -100px;
+            animation-duration: 25s;
+            animation-delay: -5s;
+        }
+
+        .bg-blobs .b3 {
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle, #EDD9B8 0%, rgba(237,217,184,0.4) 50%, transparent 70%);
+            bottom: 8%;
+            left: -60px;
+            animation-duration: 22s;
+            animation-delay: -2s;
+        }
+
+        .bg-blobs .b4 {
+            width: 360px;
+            height: 360px;
+            background: radial-gradient(circle, rgba(126,31,43,0.12) 0%, rgba(126,31,43,0.05) 50%, transparent 70%);
+            bottom: 28%;
+            right: 10%;
+            animation-duration: 28s;
+            animation-delay: -10s;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1,
+        h2,
+        h3,
+        .display {
+            font-family: 'Fraunces', serif;
+            letter-spacing: -0.01em;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        /* -------- NAV -------- */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 26px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .logo .mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--maroon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cream);
+            font-size: 16px;
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 36px;
+            font-size: 15px;
+            color: var(--ink-soft);
+        }
+
+        .navlinks a {
+            position: relative;
+            padding-bottom: 4px;
+            transition: color .2s;
+        }
+
+        .navlinks a.active,
+        .navlinks a:hover {
+            color: var(--maroon);
+        }
+
+        .navlinks a.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -2px;
+            height: 2px;
+            background: var(--maroon);
+        }
+
+        .navcta {
+            background: var(--maroon);
+            color: var(--cream);
+            padding: 11px 22px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(126, 31, 43, 0.25);
+            white-space: nowrap;
+        }
+
+        .stars-inline {
+            color: var(--gold);
+            font-size: 13px;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .ic .icon {
+            width: 22px;
+            height: 22px;
+        }
+
+        .navcta .icon,
+        .mobile-cta .icon {
+            width: 16px;
+            height: 16px;
+        }
+
+        .badge .icon,
+        .service-tag .icon {
+            width: 15px;
+            height: 15px;
+        }
+
+        .socials .icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        .update-note .icon {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        /* -------- HERO -------- */
+        .hero {
+            position: relative;
+            border-radius: 36px;
+            margin: 8px 0 90px;
+            background: linear-gradient(120deg, var(--cream) 52%, var(--maroon) 52%);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            min-height: 540px;
+            box-shadow: 0 0 0 4px rgba(126, 31, 43, 0.12), 0 24px 60px rgba(126, 31, 43, 0.15);
+        }
+
+        .hero-left {
+            padding: 40px 20px 40px 56px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--blush);
+            color: var(--maroon-deep);
+            padding: 7px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        .eyebrow .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--maroon);
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.04;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--maroon);
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--ink-soft);
+            max-width: 400px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btnrow {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--maroon);
+            color: var(--cream);
+            padding: 15px 30px;
+            border-radius: 100px;
+            font-weight: 500;
+            font-size: 15px;
+            box-shadow: 0 10px 24px rgba(126, 31, 43, 0.28);
+        }
+
+        .btn-ghost {
+            padding: 15px 26px;
+            border-radius: 100px;
+            font-weight: 500;
+            font-size: 15px;
+            border: 1.5px solid var(--line);
+            color: var(--ink);
+        }
+
+        .rating-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 34px;
+            font-size: 14px;
+            color: var(--ink-soft);
+        }
+
+        .rating-pill b {
+            color: var(--ink);
+            font-family: 'Fraunces', serif;
+            font-size: 20px;
+        }
+
+        .hero-right {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .hero-right img {
+            width: auto;
+            max-width: 480px;
+            max-height: 460px;
+            object-fit: contain;
+        }
+        
+        .hero-slide {
+            position: absolute;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+            transform: scale(0.95);
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            position: relative;
+            transform: scale(1);
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background: rgba(255,255,255,0.9);
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        .float-card {
+            position: absolute;
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 14px 18px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+            font-size: 13px;
+        }
+
+        .float-card.top {
+            top: 16%;
+            left: 6%;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .float-card.bottom {
+            bottom: 10%;
+            right: 6%;
+        }
+
+        .float-card b {
+            display: block;
+            font-family: 'Fraunces', serif;
+            font-size: 17px;
+            color: var(--maroon);
+        }
+
+        /* -------- SECTION HEADS -------- */
+        .section {
+            padding: 70px 0;
+        }
+
+        .sec-head {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 48px;
+        }
+
+        .kicker {
+            color: var(--maroon);
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            display: block;
+        }
+
+        .sec-head h2 {
+            font-size: 38px;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.15;
+        }
+
+        .sec-head h2 .accent {
+            color: var(--maroon);
+        }
+
+        .sec-head p {
+            color: var(--ink-soft);
+            margin-top: 14px;
+            font-size: 15.5px;
+            line-height: 1.6;
+        }
+
+        /* -------- INFO STRIP -------- */
+        .info-strip {
+            background: var(--maroon);
+            color: var(--cream);
+            border-radius: 26px;
+            padding: 36px 44px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            min-width: 220px;
+        }
+
+        .info-item .ic {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(251, 241, 225, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .info-item .lbl {
+            font-size: 12px;
+            opacity: .75;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 3px;
+        }
+
+        .info-item .val {
+            font-size: 15px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .badges {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 26px 0 0;
+        }
+
+        .badge {
+            background: var(--blush);
+            color: var(--maroon-deep);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 9px 18px;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        /* -------- CATEGORIES -------- */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .cat-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 16px;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(43, 24, 16, 0.06);
+            transition: transform .25s;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .cat-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 16px;
+        }
+
+        .cat-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        /* -------- INGREDIENTS -------- */
+        .ingredients {
+            background: var(--maroon);
+            border-radius: 32px;
+            padding: 64px 50px;
+            color: var(--cream);
+        }
+
+        .ingredients .sec-head h2,
+        .ingredients .kicker,
+        .ingredients p {
+            color: var(--cream);
+        }
+
+        .ingredients .kicker {
+            color: var(--gold);
+        }
+
+        .ing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .ing-card {
+            background: rgba(251, 241, 225, 0.08);
+            border: 1px solid rgba(251, 241, 225, 0.15);
+            border-radius: 20px;
+            padding: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .ing-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ing-card-body {
+            padding: 24px 26px 30px;
+        }
+
+        .ing-card .ic {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--cream);
+            margin: -30px auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .ing-card .ic .icon {
+            color: var(--maroon);
+        }
+
+        .ing-card h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 19px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .ing-card p {
+            font-size: 14px;
+            opacity: .85;
+            line-height: 1.6;
+        }
+
+        .ing-card-body h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 19px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .ing-card-body p {
+            font-size: 14px;
+            opacity: .85;
+            line-height: 1.6;
+        }
+
+        /* -------- SPLIT PROMOS -------- */
+        .promo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            padding: 60px 0;
+        }
+
+        .promo img {
+            border-radius: 26px;
+            box-shadow: 0 24px 50px rgba(43, 24, 16, 0.15);
+        }
+
+        .promo .kicker {
+            display: block;
+        }
+
+        .promo h2 {
+            font-size: 34px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .promo p {
+            color: var(--ink-soft);
+            line-height: 1.7;
+            margin-bottom: 22px;
+            max-width: 440px;
+        }
+
+        .link-cta {
+            color: var(--maroon);
+            font-weight: 600;
+            border-bottom: 2px solid var(--maroon);
+            padding-bottom: 3px;
+        }
+
+        .promo.rev {
+            direction: rtl;
+        }
+
+        .promo.rev>* {
+            direction: ltr;
+        }
+
+        /* -------- WHY CHOOSE -------- */
+        .story-wrap {
+            position: relative;
+            border-radius: 32px;
+            overflow: hidden;
+        }
+
+        .story-wrap img {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+        }
+
+        .quote-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 26px;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .quote-box p {
+            max-width: 520px;
+            color: var(--ink-soft);
+            line-height: 1.7;
+        }
+
+        .quote-box .sign {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            color: var(--maroon);
+            font-size: 20px;
+            text-align: right;
+        }
+
+        /* -------- PRODUCTS -------- */
+        .prod-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .prod-card {
+            background: #fff;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(43, 24, 16, 0.06);
+        }
+
+        .prod-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .prod-body {
+            padding: 22px 24px 26px;
+            text-align: center;
+        }
+
+        .prod-body h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .prod-body .price {
+            color: var(--maroon);
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .prod-btn {
+            display: block;
+            background: var(--maroon);
+            color: var(--cream);
+            padding: 12px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .viewall {
+            display: block;
+            text-align: center;
+            margin: 38px auto 0;
+            color: var(--maroon);
+            font-weight: 600;
+            border-bottom: 2px solid var(--maroon);
+            width: max-content;
+            padding-bottom: 3px;
+        }
+
+        /* -------- REVIEWS -------- */
+        .reviews-wrap {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .rating-summary {
+            background: #fff;
+            border-radius: 26px;
+            padding: 38px;
+            box-shadow: 0 12px 30px rgba(43, 24, 16, 0.06);
+        }
+
+        .rs-top {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 26px;
+        }
+
+        .rs-score {
+            font-family: 'Fraunces', serif;
+            font-size: 52px;
+            font-weight: 600;
+            color: var(--maroon);
+        }
+
+        .rs-stars {
+            color: var(--gold);
+            font-size: 17px;
+            margin-bottom: 4px;
+        }
+
+        .rs-count {
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: var(--ink-soft);
+        }
+
+        .bar-row span:first-child {
+            width: 14px;
+        }
+
+        .bar-track {
+            flex: 1;
+            height: 8px;
+            background: var(--cream-deep);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--gold);
+            border-radius: 100px;
+        }
+
+        .bar-row span:last-child {
+            width: 32px;
+            text-align: right;
+        }
+
+        .testimonial-card {
+            background: var(--maroon);
+            color: var(--cream);
+            border-radius: 26px;
+            padding: 38px;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .testimonial-card img {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 3px solid var(--gold);
+        }
+
+        .testimonial-card .stars-inline {
+            color: var(--gold);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-card p {
+            font-size: 15.5px;
+            line-height: 1.65;
+            margin-bottom: 14px;
+            font-style: italic;
+        }
+
+        .testimonial-card .who {
+            font-family: 'Fraunces', serif;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .testimonial-card .who span {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 400;
+            font-size: 12px;
+            opacity: .75;
+            font-style: normal;
+            margin-top: 2px;
+        }
+
+        .update-note {
+            margin-top: 24px;
+            background: var(--cream-deep);
+            border-radius: 18px;
+            padding: 18px 22px;
+            font-size: 14px;
+            color: var(--ink-soft);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .update-note b {
+            color: var(--ink);
+        }
+
+        /* -------- VISIT / MAP -------- */
+        .visit {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(43, 24, 16, 0.1);
+        }
+
+        .visit-info {
+            background: var(--cream-deep);
+            padding: 54px 50px;
+        }
+
+        .visit-info h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .visit-info>p {
+            color: var(--ink-soft);
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .vrow {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .vrow:last-of-type {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .vrow .ic {
+            font-size: 19px;
+            width: 28px;
+        }
+
+        .vrow .lbl {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            color: var(--maroon);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .vrow .val {
+            font-size: 15px;
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        .hours-table {
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        .hours-table div {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            color: var(--ink-soft);
+        }
+
+        .hours-table div.today {
+            color: var(--maroon);
+            font-weight: 600;
+        }
+
+        .visit-map {
+            position: relative;
+            min-height: 420px;
+        }
+
+        .visit-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            position: absolute;
+            inset: 0;
+        }
+
+        .service-tags {
+            display: flex;
+            gap: 10px;
+            margin-top: 26px;
+            flex-wrap: wrap;
+        }
+
+        .service-tag {
+            background: #fff;
+            border: 1px solid var(--line);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+        }
+
+        /* -------- FOOTER -------- */
+        footer {
+            background: var(--maroon);
+            color: var(--cream);
+            border-radius: 36px;
+            margin: 80px 0 24px;
+            padding: 60px 50px 30px;
+        }
+
+        .foot-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding-bottom: 36px;
+            border-bottom: 1px solid rgba(251, 241, 225, 0.15);
+        }
+
+        .foot-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Fraunces', serif;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .foot-logo .mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--cream);
+            color: var(--maroon);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .foot-links {
+            display: flex;
+            gap: 44px;
+            flex-wrap: wrap;
+        }
+
+        .foot-col h4 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            opacity: .7;
+            margin-bottom: 14px;
+        }
+
+        .foot-col a {
+            display: block;
+            font-size: 14.5px;
+            margin-bottom: 10px;
+            opacity: .9;
+        }
+
+        .foot-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            font-size: 13px;
+            opacity: .8;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 14px;
+        }
+
+        .socials a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(251, 241, 225, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* -------- HAMBURGER MENU -------- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 6px;
+            background: none;
+            border: none;
+            z-index: 200;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2.5px;
+            background: var(--ink);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7.5px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7.5px) rotate(-45deg);
+        }
+
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--cream);
+            z-index: 100;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+        }
+
+        .mobile-nav.open {
+            display: flex;
+        }
+
+        .mobile-nav a {
+            font-family: 'Fraunces', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--ink);
+            transition: color .2s;
+        }
+
+        .mobile-nav a:hover {
+            color: var(--maroon);
+        }
+
+        .mobile-nav .mobile-cta {
+            background: var(--maroon);
+            color: var(--cream);
+            padding: 14px 32px;
+            border-radius: 100px;
+            font-size: 16px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+        }
+
+        /* -------- BREAKPOINT: TABLET 960px -------- */
+        @media(max-width: 960px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .navlinks {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            /* Hero */
+            .hero {
+                grid-template-columns: 1fr;
+                background: var(--cream);
+                min-height: unset;
+                border-radius: 24px;
+                margin: 8px 0 60px;
+            }
+
+            .hero-left {
+                padding: 40px 36px 30px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-right {
+                background: var(--maroon);
+                border-radius: 20px;
+                margin: 0 20px 20px;
+                padding: 24px;
+            }
+
+            .hero-right img {
+                max-width: 340px;
+            }
+
+            .float-card.top {
+                top: 8%;
+                left: 4%;
+            }
+
+            .float-card.bottom {
+                bottom: 6%;
+                right: 4%;
+            }
+
+            /* Info strip */
+            .info-strip {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 28px 32px;
+                gap: 20px;
+            }
+
+            /* Grids */
+            .cat-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .ing-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+
+            .prod-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+            }
+
+            /* Promo */
+            .promo,
+            .promo.rev {
+                grid-template-columns: 1fr;
+                direction: ltr;
+                gap: 28px;
+                padding: 40px 0;
+            }
+
+            .promo img {
+                width: 100%;
+                max-height: 340px;
+                object-fit: cover;
+            }
+
+            /* Reviews */
+            .reviews-wrap {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            .testimonial-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            /* Visit */
+            .visit {
+                grid-template-columns: 1fr;
+            }
+
+            .visit-map {
+                min-height: 320px;
+            }
+
+            /* Ingredients */
+            .ingredients {
+                padding: 48px 32px;
+            }
+
+            /* Footer */
+            footer {
+                padding: 48px 32px 24px;
+                border-radius: 24px;
+                margin: 60px 0 16px;
+            }
+
+            .foot-top {
+                flex-direction: column;
+                gap: 28px;
+            }
+
+            .foot-links {
+                gap: 32px;
+            }
+
+            /* Sections */
+            .section {
+                padding: 50px 0;
+            }
+
+            .sec-head h2 {
+                font-size: 32px;
+            }
+        }
+
+        /* -------- BREAKPOINT: SMALL TABLET / LARGE PHONE 680px -------- */
+        @media(max-width: 680px) {
+            .container {
+                padding: 0 18px;
+            }
+
+            /* Hero */
+            .hero {
+                border-radius: 20px;
+                margin: 6px 0 48px;
+            }
+
+            .hero-left {
+                padding: 32px 24px 24px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+                line-height: 1.1;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .hero-right {
+                margin: 0 14px 14px;
+                padding: 20px;
+            }
+
+            .hero-right img {
+                max-width: 280px;
+            }
+
+            /* Eyebrow */
+            .eyebrow {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            /* Rating pill */
+            .rating-pill {
+                flex-wrap: wrap;
+            }
+
+            /* Info strip */
+            .info-strip {
+                padding: 22px 22px;
+                border-radius: 20px;
+            }
+
+            .info-item {
+                min-width: unset;
+                width: 100%;
+            }
+
+            /* Badges */
+            .badges {
+                gap: 8px;
+            }
+
+            .badge {
+                font-size: 12px;
+                padding: 7px 14px;
+            }
+
+            /* Category grid → 2 col */
+            .cat-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+
+            .cat-card img {
+                height: 130px;
+            }
+
+            /* Ingredients grid → 1 col */
+            .ing-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .ingredients {
+                padding: 40px 22px;
+                border-radius: 24px;
+            }
+
+            /* Promo */
+            .promo h2 {
+                font-size: 26px;
+            }
+
+            /* Products → 1 col */
+            .prod-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            /* Story wrap */
+            .story-wrap img {
+                height: 280px;
+            }
+
+            /* Rating summary */
+            .rating-summary {
+                padding: 26px 22px;
+            }
+
+            .rs-score {
+                font-size: 42px;
+            }
+
+            /* Testimonial */
+            .testimonial-card {
+                padding: 28px 22px;
+            }
+
+            .testimonial-card img {
+                width: 72px;
+                height: 72px;
+            }
+
+            /* Visit info */
+            .visit-info {
+                padding: 36px 28px;
+            }
+
+            /* Footer */
+            footer {
+                padding: 40px 24px 20px;
+                border-radius: 20px;
+                margin: 48px 0 12px;
+            }
+
+            .foot-links {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .foot-bottom {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            /* Section heads */
+            .sec-head h2 {
+                font-size: 28px;
+            }
+
+            .sec-head {
+                margin-bottom: 32px;
+            }
+
+            .section {
+                padding: 40px 0;
+            }
+        }
+
+        /* -------- BREAKPOINT: MOBILE 480px -------- */
+        @media(max-width: 480px) {
+            .container {
+                padding: 0 14px;
+            }
+
+            nav {
+                padding: 18px 0;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            /* Hero */
+            .hero {
+                border-radius: 16px;
+                margin: 4px 0 36px;
+            }
+
+            .hero-left {
+                padding: 28px 20px 20px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero p {
+                font-size: 14px;
+                margin-bottom: 22px;
+            }
+
+            .btn-primary,
+            .btn-ghost {
+                padding: 13px 22px;
+                font-size: 14px;
+            }
+
+            .btnrow {
+                gap: 10px;
+            }
+
+            .hero-right {
+                margin: 0 10px 10px;
+                padding: 16px;
+            }
+
+            .hero-right img {
+                max-width: 240px;
+                border-radius: 14px;
+            }
+
+            .float-card {
+                padding: 10px 12px;
+                font-size: 11px;
+                border-radius: 12px;
+            }
+
+            .float-card b {
+                font-size: 14px;
+            }
+
+            /* Cat grid → 1 col on very small */
+            .cat-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .cat-card {
+                padding: 10px;
+            }
+
+            .cat-card img {
+                height: 110px;
+            }
+
+            .cat-card h3 {
+                font-size: 15px;
+            }
+
+            /* Info strip */
+            .info-strip {
+                padding: 18px 18px;
+                gap: 16px;
+            }
+
+            .info-item .val {
+                font-size: 14px;
+            }
+
+            /* Ingredients */
+            .ingredients {
+                padding: 32px 16px;
+                border-radius: 20px;
+            }
+
+            .ing-card img {
+                height: 150px;
+            }
+
+            /* Section head */
+            .sec-head h2 {
+                font-size: 24px;
+            }
+
+            .kicker {
+                font-size: 11px;
+            }
+
+            /* Products */
+            .prod-grid {
+                max-width: 100%;
+            }
+
+            .prod-card img {
+                height: 160px;
+            }
+
+            /* Reviews */
+            .rating-summary {
+                padding: 22px 18px;
+            }
+
+            .rs-score {
+                font-size: 38px;
+            }
+
+            .rs-top {
+                gap: 14px;
+            }
+
+            .testimonial-card {
+                padding: 24px 18px;
+                gap: 16px;
+            }
+
+            .testimonial-card p {
+                font-size: 14px;
+            }
+
+            /* Visit */
+            .visit-info {
+                padding: 28px 20px;
+            }
+
+            .visit-info h2 {
+                font-size: 24px;
+            }
+
+            .visit-map {
+                min-height: 260px;
+            }
+
+            /* Footer */
+            footer {
+                padding: 32px 18px 18px;
+                border-radius: 16px;
+                margin: 36px 0 10px;
+            }
+
+            .foot-logo {
+                font-size: 18px;
+            }
+
+            .foot-bottom span {
+                font-size: 12px;
+            }
+
+            /* Navcta */
+            .navcta {
+                padding: 9px 16px;
+                font-size: 13px;
+            }
+
+            /* Section */
+            .section {
+                padding: 32px 0;
+            }
+
+            /* Promo */
+            .promo h2 {
+                font-size: 24px;
+            }
+
+            .promo p {
+                font-size: 14px;
+            }
+
+            /* Quote box */
+            .quote-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .quote-box .sign {
+                text-align: left;
+            }
+
+            /* Story wrap */
+            .story-wrap img {
+                height: 220px;
+            }
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0px 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #1ebe57;
+            box-shadow: 0px 6px 24px rgba(37, 211, 102, 0.5);
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+        
+        @media (max-width: 768px) {
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+            }
+            .whatsapp-float svg {
+                width: 26px;
+                height: 26px;
+            }
+        }
+    </style>
+    <script>
+        // Hamburger menu toggle
+        document.addEventListener('DOMContentLoaded', function () {
+            const btn = document.getElementById('hamburger-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            if (btn && mobileNav) {
+                btn.addEventListener('click', function () {
+                    btn.classList.toggle('open');
+                    mobileNav.classList.toggle('open');
+                    document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+                });
+                mobileNav.querySelectorAll('a').forEach(function (a) {
+                    a.addEventListener('click', function () {
+                        btn.classList.remove('open');
+                        mobileNav.classList.remove('open');
+                        document.body.style.overflow = '';
+                    });
+                });
+            }
+            // Render all Lucide icons
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            
+            // Hero Slider Logic
+            const slides = document.querySelectorAll('.hero-slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            if(slides.length > 0) {
+                let currentSlide = 0;
+                
+                function goToSlide(index) {
+                    slides[currentSlide].classList.remove('active');
+                    dots[currentSlide].classList.remove('active');
+                    currentSlide = index;
+                    slides[currentSlide].classList.add('active');
+                    dots[currentSlide].classList.add('active');
+                }
+                
+                setInterval(() => {
+                    let next = (currentSlide + 1) % slides.length;
+                    goToSlide(next);
+                }, 4000);
+
+                dots.forEach(dot => {
+                    dot.addEventListener('click', function() {
+                        goToSlide(parseInt(this.getAttribute('data-index')));
+                    });
+                });
+            }
+        });
+    </script>
+</head>
+
+<body>
+
+    <!-- Decorative background blobs -->
+    <div class="bg-noise" aria-hidden="true"></div>
+    <div class="bg-blobs" aria-hidden="true">
+        <span class="b1"></span>
+        <span class="b2"></span>
+        <span class="b3"></span>
+        <span class="b4"></span>
+    </div>
+
+    <div class="container">
+
+        <!-- NAV -->
+        <nav>
+            <div class="logo"><span class="mark"><i data-lucide="cake" class="icon" style="width:18px;height:18px;color:var(--cream)"></i></span> Cake House Motera</div>
+            <div class="navlinks">
+                <a href="#home" class="active">Home</a>
+                <a href="#menu">Menu</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#visit">Visit</a>
+            </div>
+            <a class="navcta" href="tel:09328301710"><i data-lucide="phone" class="icon"></i> 093283 01710</a>
+            <button class="hamburger" id="hamburger-btn" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+
+        <!-- MOBILE NAV OVERLAY -->
+        <div class="mobile-nav" id="mobile-nav">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#visit">Visit</a>
+            <a class="mobile-cta" href="tel:09328301710"><i data-lucide="phone" class="icon"></i> Call to Order</a>
+        </div>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-left">
+                <span class="eyebrow"><span class="dot"></span> Women-owned · Motera, Ahmedabad</span>
+                <h1>Baked <em>Fresh</em>, Made<br>with Love, by Pratiksha</h1>
+                <p>Soft, moist layers and beautifully customised designs — from birthday cakes to midnight surprise
+                    deliveries, crafted right here in Motera.</p>
+                <div class="btnrow">
+                    <a class="btn-primary" href="#menu">Order Now</a>
+                    <a class="btn-ghost" href="#visit">Get Directions</a>
+                </div>
+                <div class="rating-pill">
+                    <span class="stars-inline">★★★★★</span>
+                    <span><b>4.9</b> out of 5 · 222 Google reviews</span>
+                </div>
+            </div>
+            <div class="hero-right">
+                <img src="images/hero_cake.png"
+                    alt="Customised cake at Cake House Motera" style="box-shadow:none; background:transparent;" class="hero-slide active">
+                <img src="images/view-3d-wedding-cake-with-decorations-ornaments-Photoroom.png"
+                    alt="Tiered Wedding Cake" style="box-shadow:none; background:transparent;" class="hero-slide">
+                <div class="slider-dots">
+                    <div class="slider-dot active" data-index="0"></div>
+                    <div class="slider-dot" data-index="1"></div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section class="section" id="menu">
+            <div class="sec-head">
+                <span class="kicker">Explore</span>
+                <h2>Our Bakery <span class="accent">Categories</span></h2>
+                <p>From classic favourites to customised celebration cakes — explore our full range of freshly baked
+                    goods.</p>
+            </div>
+            <div class="cat-grid">
+                <div class="cat-card">
+                    <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=400&q=80" alt="Cupcakes">
+                    <h3>Cupcakes</h3>
+                </div>
+                <div class="cat-card">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80" alt="Pastries">
+                    <h3>Pastries</h3>
+                </div>
+                <div class="cat-card">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80" alt="Wedding cakes">
+                    <h3>Wedding Cakes</h3>
+                </div>
+                <div class="cat-card">
+                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400&q=80"
+                        alt="Birthday cakes">
+                    <h3>Birthday Cakes</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- INGREDIENTS -->
+        <section class="section">
+            <div class="ingredients">
+                <div class="sec-head">
+                    <span class="kicker">Quality first</span>
+                    <h2>Our Signature Ingredients</h2>
+                    <p>We believe the best bakes start with the finest ingredients — chosen carefully for flavour and
+                        consistency in every order.</p>
+                </div>
+                <div class="ing-grid">
+                    <div class="ing-card">
+                        <img src="images/fresh_cream.png" alt="Fresh whipped cream">
+                        <div class="ing-card-body">
+                            <div class="ic"><i data-lucide="droplets" class="icon"></i></div>
+                            <h3>Fresh Cream</h3>
+                            <p>Light, smooth whipped cream for soft frosting and clean, balanced sweetness in every slice.</p>
+                        </div>
+                    </div>
+                    <div class="ing-card">
+                        <img src="images/belgian_chocolate.png" alt="Belgian chocolate">
+                        <div class="ing-card-body">
+                            <div class="ic"><i data-lucide="coffee" class="icon"></i></div>
+                            <h3>Belgian Chocolate</h3>
+                            <p>Rich, ethically-sourced chocolate that adds deep, indulgent flavour to every bite.</p>
+                        </div>
+                    </div>
+                    <div class="ing-card">
+                        <img src="images/eggs_flour.png" alt="Farm eggs and flour">
+                        <div class="ing-card-body">
+                            <div class="ic"><i data-lucide="egg" class="icon"></i></div>
+                            <h3>Farm Eggs & Flour</h3>
+                            <p>Freshly milled flour and farm-fresh eggs for soft, fluffy sponge every single time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROMO 1 -->
+        <section class="promo">
+            <div>
+                <span class="kicker">Made to order</span>
+                <h2>Custom Celebration <span style="color:var(--maroon)">Cakes</span></h2>
+                <p>Our cakes are baked fresh with rich flavours, soft layers, and smooth frosting — perfect for
+                    birthdays, weddings, or any sweet celebration. Every design is fully customised for your occasion,
+                    including last-minute and midnight orders.</p>
+                <a class="link-cta" href="tel:09328301710">Order on Call →</a>
+            </div>
+            <img src="images/wedding_cake-Photoroom.png"
+                alt="Custom celebration cake" style="object-fit: contain; background: transparent; box-shadow: none; border-radius: 0; transform: scale(1.15);">
+        </section>
+
+        <!-- PROMO 2 -->
+        <section class="promo rev">
+            <img src="images/pas.png" alt="Fresh mint chocolate cupcake" style="object-fit: contain; background: transparent; box-shadow: none; border-radius: 0; transform: scale(1.15);">
+            <div>
+                <span class="kicker">Fresh daily</span>
+                <h2>Delicious <span style="color:var(--maroon)">Pastries & Cupcakes</span></h2>
+                <p>Golden, soft, and full of flavour — our handcrafted pastries and cupcakes are made fresh every
+                    morning. A perfect treat with your evening chai.</p>
+                <a class="link-cta" href="#visit">Visit Us →</a>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE -->
+        <section class="section">
+            <div class="sec-head">
+                <span class="kicker">Our story</span>
+                <h2>Why <span class="accent">Choose</span> Us</h2>
+                <p>What started in a small home kitchen in Motera soon turned into a neighbourhood favourite — one
+                    customised cake at a time.</p>
+            </div>
+            <div class="story-wrap">
+                <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1100&q=80"
+                    alt="Baking process at Cake House Motera">
+            </div>
+            <div class="quote-box">
+                <p>"I've tried bakeries everywhere, but nothing beats Cake House Motera. Their cakes are warm, soft,
+                    perfectly sweetened, and every design is exactly what I imagined. Delivery is always on time — even
+                    at midnight."</p>
+                <div class="sign">— Google Reviewer</div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section class="section">
+            <div class="sec-head">
+                <span class="kicker">Our menu</span>
+                <h2>Enjoy The <span class="accent">Variety</span> Of Handmade Bakes</h2>
+                <p>A few customer favourites, freshly baked and ready for pickup, dine-in or delivery.</p>
+            </div>
+            <div class="prod-grid">
+                <div class="prod-card">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80"
+                        alt="Chocolate truffle cake">
+                    <div class="prod-body">
+                        <h3>Chocolate Truffle Cake</h3>
+                        <div class="price">₹650</div>
+                        <a class="prod-btn" href="tel:09328301710">Order Now</a>
+                    </div>
+                </div>
+                <div class="prod-card">
+                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400&q=80"
+                        alt="Customised birthday cake">
+                    <div class="prod-body">
+                        <h3>Customised Birthday Cake</h3>
+                        <div class="price">₹800</div>
+                        <a class="prod-btn" href="tel:09328301710">Order Now</a>
+                    </div>
+                </div>
+                <div class="prod-card">
+                    <img src="images/wedding_cake.png"
+                        alt="Wedding cake">
+                    <div class="prod-body">
+                        <h3>Wedding Cake (Tiered)</h3>
+                        <div class="price">₹2,200</div>
+                        <a class="prod-btn" href="tel:09328301710">Order Now</a>
+                    </div>
+                </div>
+                <div class="prod-card">
+                    <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?w=400&q=80"
+                        alt="Cupcakes box">
+                    <div class="prod-body">
+                        <h3>Assorted Cupcakes (Box of 6)</h3>
+                        <div class="price">₹300</div>
+                        <a class="prod-btn" href="tel:09328301710">Order Now</a>
+                    </div>
+                </div>
+                <div class="prod-card">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80"
+                        alt="Croissant pastry">
+                    <div class="prod-body">
+                        <h3>Butter Croissant</h3>
+                        <div class="price">₹90</div>
+                        <a class="prod-btn" href="tel:09328301710">Order Now</a>
+                    </div>
+                </div>
+                <div class="prod-card">
+                    <img src="https://images.unsplash.com/photo-1583743089695-4b816a340f82?w=400&q=80"
+                        alt="Midnight delivery cake">
+                    <div class="prod-body">
+                        <h3>Midnight Delivery Cake</h3>
+                        <div class="price">₹700</div>
+                        <a class="prod-btn" href="tel:09328301710">Order Now</a>
+                    </div>
+                </div>
+            </div>
+            <a class="viewall" href="tel:09328301710">Call to View Full Menu</a>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="section" id="reviews">
+            <div class="sec-head">
+                <span class="kicker">Customer love</span>
+                <h2>Our <span class="accent">Customer</span> Feedback</h2>
+                <p>222 Google reviews, 4.9 average — customers highlight the taste, freshness, customisation and on-time
+                    delivery.</p>
+            </div>
+            <div class="reviews-wrap">
+                <div class="rating-summary">
+                    <div class="rs-top">
+                        <div class="rs-score">4.9</div>
+                        <div>
+                            <div class="rs-stars">★★★★★</div>
+                            <div class="rs-count">Based on 222 reviews</div>
+                        </div>
+                    </div>
+                    <div class="bar-row"><span>5</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:92%"></div>
+                        </div><span>92%</span>
+                    </div>
+                    <div class="bar-row"><span>4</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:6%"></div>
+                        </div><span>6%</span>
+                    </div>
+                    <div class="bar-row"><span>3</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:1%"></div>
+                        </div><span>1%</span>
+                    </div>
+                    <div class="bar-row"><span>2</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:0.5%"></div>
+                        </div><span>0%</span>
+                    </div>
+                    <div class="bar-row"><span>1</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" style="width:0.5%"></div>
+                        </div><span>0%</span>
+                    </div>
+                    <div class="update-note"><i data-lucide="clock" class="icon"></i> <span><b>Recent update:</b> "Delicious customised cake" — visitor
+                            update, 2 years ago</span></div>
+                </div>
+                <div class="testimonial-card">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&q=80"
+                        alt="Happy customer">
+                    <div>
+                        <div class="stars-inline">★★★★★</div>
+                        <p>"I've tried bakeries everywhere, but nothing beats Cake House Motera. The cakes are always
+                            fresh, perfectly balanced in sweetness, and beautifully customised. Even a last-minute
+                            midnight order was delivered right on time by the friendly staff."</p>
+                        <div class="who">Google Reviewer <span>Verified customer · Ahmedabad</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISIT -->
+        <section class="section" id="visit">
+            <div class="sec-head">
+                <span class="kicker">Find us</span>
+                <h2>Visit <span class="accent">Cake House Motera</span></h2>
+                <p>Drop by for dine-in, order for pickup, or get it delivered straight to your door.</p>
+            </div>
+            <div class="visit">
+                <div class="visit-info">
+                    <h2>Get In Touch</h2>
+                    <p>We'd love to bake your next celebration cake.</p>
+
+                    <div class="vrow">
+                        <div class="ic"><i data-lucide="map-pin" class="icon"></i></div>
+                        <div>
+                            <div class="lbl">Address</div>
+                            <div class="val">Surmaya Homes, A‑105, Koteshwar Bhat Rd, near Swagat Residency, Motera,
+                                Ahmedabad, Gujarat 380005</div>
+                        </div>
+                    </div>
+                    <div class="vrow">
+                        <div class="ic"><i data-lucide="clock" class="icon"></i></div>
+                        <div>
+                            <div class="lbl">Hours · Open now, closes 10 PM</div>
+                            <div class="hours-table">
+                                <div class="today"><span>Tuesday</span><span>9:00 AM – 10:00 PM</span></div>
+                                <div><span>Wednesday</span><span>9:00 AM – 10:00 PM</span></div>
+                                <div><span>Thursday</span><span>9:00 AM – 10:00 PM</span></div>
+                                <div><span>Friday</span><span>9:00 AM – 10:00 PM</span></div>
+                                <div><span>Saturday</span><span>9:00 AM – 10:00 PM</span></div>
+                                <div><span>Sunday</span><span>9:00 AM – 10:00 PM</span></div>
+                                <div><span>Monday</span><span>9:00 AM – 10:00 PM</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="vrow">
+                        <div class="ic"><i data-lucide="phone" class="icon"></i></div>
+                        <div>
+                            <div class="lbl">Phone</div>
+                            <div class="val">093283 01710</div>
+                        </div>
+                    </div>
+                    <div class="vrow">
+                        <div class="ic">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                        </div>
+                        <div>
+                            <div class="lbl">Instagram</div>
+                            <div class="val">instagram.com/cakehousemotera</div>
+                        </div>
+                    </div>
+
+                    <div class="service-tags">
+                        <span class="service-tag"><i data-lucide="car" class="icon"></i> Drive-through</span>
+                        <span class="service-tag"><i data-lucide="bike" class="icon"></i> Delivery</span>
+                        <span class="service-tag"><i data-lucide="utensils" class="icon"></i> Dine-in</span>
+                    </div>
+                </div>
+                <div class="visit-map">
+                    <iframe
+                        src="https://www.google.com/maps?q=Surmaya+Homes+A-105+Koteshwar+Bhat+Rd+Motera+Ahmedabad+Gujarat+380005&output=embed"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFO STRIP -->
+        <section>
+            <div class="info-strip">
+                <div class="info-item">
+                    <div class="ic"><i data-lucide="map-pin" class="icon"></i></div>
+                    <div>
+                        <div class="lbl">Address</div>
+                        <div class="val">Surmaya Homes, A‑105, Koteshwar Bhat Rd, near Swagat Residency, Motera,
+                            Ahmedabad, Gujarat 380005</div>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="ic"><i data-lucide="clock" class="icon"></i></div>
+                    <div>
+                        <div class="lbl">Hours</div>
+                        <div class="val">Open now · Closes 10 PM</div>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="ic"><i data-lucide="phone" class="icon"></i></div>
+                    <div>
+                        <div class="lbl">Phone</div>
+                        <div class="val">093283 01710</div>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="ic">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </div>
+                    <div>
+                        <div class="lbl">Instagram</div>
+                        <div class="val">instagram.com/cakehousemotera</div>
+                    </div>
+                </div>
+            </div>
+            <div class="badges">
+                <span class="badge"><i data-lucide="heart" class="icon"></i> LGBTQ+ friendly</span>
+                <span class="badge"><i data-lucide="user-check" class="icon"></i> Women-owned</span>
+                <span class="badge"><i data-lucide="car" class="icon"></i> Drive‑through</span>
+                <span class="badge"><i data-lucide="bike" class="icon"></i> Delivery</span>
+                <span class="badge"><i data-lucide="utensils" class="icon"></i> Dine‑in</span>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="foot-top">
+                <div>
+                    <div class="foot-logo"><span class="mark"><i data-lucide="cake" style="width:18px;height:18px;"></i></span> Cake House Motera</div>
+                    <p style="opacity:.8; font-size:14px; max-width:280px;">Bakery & cake shop by Pratiksha, Motera,
+                        Ahmedabad. Freshly baked, beautifully customised.</p>
+                </div>
+                <div class="foot-links">
+                    <div class="foot-col">
+                        <h4>Explore</h4>
+                        <a href="#home">Home</a>
+                        <a href="#menu">Menu</a>
+                        <a href="#reviews">Reviews</a>
+                    </div>
+                    <div class="foot-col">
+                        <h4>Contact</h4>
+                        <a href="tel:09328301710">093283 01710</a>
+                        <a href="#visit">Get Directions</a>
+                        <a href="https://instagram.com" target="_blank">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>© 2026 Cake House Motera by Pratiksha. All rights reserved.</span>
+                <div class="socials">
+                    <a href="https://instagram.com/cakehousemotera" target="_blank" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919328301710" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+    </a>
+</body>
+
+</html>
